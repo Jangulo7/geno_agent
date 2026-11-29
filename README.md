@@ -1,6 +1,6 @@
 # GenoAgent
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22182323.svg)](https://doi.org/10.5281/zenodo.22182323)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22182322.svg)](https://doi.org/10.5281/zenodo.22182322)
 
 **Annotation Overlap and Publication-Level Dependence in Rare-Disease
 Gene-Prioritisation Benchmarks: An Evaluation Framework Applied to GenoAgent on
@@ -659,13 +659,14 @@ please cite this repository:
 ```bibtex
 @software{angulo2026genoagent,
   author    = {Angulo, Johanna},
-  title     = {geno\_agent: A Four-Agent LangGraph RAG System for
-               Gene Prioritisation in Rare Mendelian Disease},
+  title     = {geno\_agent: reproducible corpus, benchmark cohort and RAG
+               pipeline for gene prioritisation in rare Mendelian disease},
   year      = {2026},
   publisher = {Zenodo},
-  version   = {paper-genoagent-v1.8},
-  doi       = {10.5281/zenodo.22182323},
-  url       = {https://doi.org/10.5281/zenodo.22182323}
+  doi       = {10.5281/zenodo.22182322},
+  url       = {https://doi.org/10.5281/zenodo.22182322},
+  note      = {All versions; the revised P2 evaluation is release
+               paper-genoagent-v1.9, doi:10.5281/zenodo.24664266}
 }
 ```
 
