@@ -203,7 +203,7 @@ type · identifier):
 |---|---|---|
 | Is derived from | URL | `https://github.com/monarch-initiative/phenopacket-store` (GA4GH Phenopacket Store v0.1.26) |
 | Is supplemented by | DOI | `10.6084/m9.figshare.32814491` (build-recipe / methods item) |
-| Is referenced by | DOI | `10.6084/m9.figshare.32814497` (system evaluated on this cohort) |
+| Is referenced by | DOI | `10.5281/zenodo.22182322` (Zenodo) (system evaluated on this cohort) |
 | Is supplemented by | URL | `https://github.com/Jangulo7/geno_agent` (source-code repository) |
 
 ## Relationship to the associated papers
@@ -211,6 +211,6 @@ type · identifier):
 - This **dataset** is the citable benchmark; it is system-agnostic and reports no tool comparisons.
 - **Methods / foundation** (corpus + index build recipe, ontology provenance) is a
   separate release/item: `10.6084/m9.figshare.32814491`.
-- **GenoAgent system** (an agentic-RAG system evaluated on this cohort — a separate paper): `10.6084/m9.figshare.32814497`.
+- **GenoAgent system** (an agentic-RAG system evaluated on this cohort — a separate paper): `10.5281/zenodo.22182322` (Zenodo).
 - A separate variant-interpretation safety benchmark (different repository) reuses
   the shared foundation by DOI.

@@ -186,4 +186,10 @@ License: AGPL-3.0.
 > Angulo, J., Espinos-Morato, H., & Yeste, V. (2026). *Annotation Overlap and
 > Publication-Level Dependence in Rare-Disease Gene-Prioritisation Benchmarks: An
 > Evaluation Framework Applied to GenoAgent on 1,047 Cases — GenoAgent code* [Software].
-> Figshare. https://doi.org/10.6084/m9.figshare.32814497
+> Zenodo. https://doi.org/10.5281/zenodo.22182322
+
+> **Archive of record moved to Zenodo.** Figshare's licence list has no AGPL option,
+> so publishing this item would have mislabelled the AGPL-3.0-or-later code as GPL 3.0+.
+> The code and committed results are archived on Zenodo (concept DOI `10.5281/zenodo.22182322`,
+> licence `agpl-3.0-or-later`, minted from the GitHub release tag). The Figshare item
+> `10.6084/m9.figshare.32814497` stays unpublished and is no longer cited.

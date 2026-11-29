@@ -97,7 +97,7 @@ def cross_checks(tex: str) -> None:
         (r"52777395", "chunk count 52,777,395"),
         (r"10\.6084/m9\.figshare\.32814449", "cohort DOI"),
         (r"10\.6084/m9\.figshare\.32814491", "methods/index DOI"),
-        (r"10\.6084/m9\.figshare\.32814497", "system DOI"),
+        (r"10\.5281/zenodo\.22182322", "system code DOI (Zenodo, AGPL)"),
         (r"10\.6084/m9\.figshare\.32816468", "hard-cohort DOI"),
         (r"v2026-02-16", "HPO pin"),
         (r"2026-03-03", "MONDO pin"),

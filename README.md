@@ -505,14 +505,14 @@ disagree about the cohort or the index, P1 is authoritative.
 
 ## Data and software availability
 
-The release artifacts are archived on Figshare (project "GenoAgent") with persistent DOIs:
+The datasets and the P1 methods item are archived on Figshare (project "GenoAgent"); the P2 system code is archived on Zenodo, whose licence list includes AGPL-3.0-or-later:
 
-| Item | Figshare type | License | DOI |
+| Item | Type | License | DOI |
 |---|---|---|---|
 | **Benchmark cohort — standard (n=1,047)** — random distractors; `test_cases.jsonl` + provenance + manifest | Dataset | CC BY 4.0 | [`10.6084/m9.figshare.32814449`](https://doi.org/10.6084/m9.figshare.32814449) |
 | **Benchmark cohort — hard (n=1,047)** — phenotype-similar (Resnik BMA) distractors; case-paired with the standard set | Dataset | CC BY 4.0 | [`10.6084/m9.figshare.32816468`](https://doi.org/10.6084/m9.figshare.32816468) |
 | **Methods / shared foundation** (P1) — corpus/index build recipe, ontology pins, cohort construction | Software | AGPL-3.0 | [`10.6084/m9.figshare.32814491`](https://doi.org/10.6084/m9.figshare.32814491) |
-| **GenoAgent system** (P2) — agents, evaluation harness, per-cell results, figures + tables | Software | AGPL-3.0 | [`10.6084/m9.figshare.32814497`](https://doi.org/10.6084/m9.figshare.32814497) |
+| **GenoAgent system** (P2) — agents, evaluation harness, per-cell results, figures + tables | Software | AGPL-3.0-or-later | [`10.5281/zenodo.22182322`](https://doi.org/10.5281/zenodo.22182322) (Zenodo, all versions; Figshare offers no AGPL licence) |
 
 The 323 GB Qdrant index and the raw LLM response dumps are **recipe-only** (mixed-licence verbatim PMC OA text): they are not deposited but regenerate from public inputs via the methods item. What regenerates is the indexed **content** — which chunks exist, under which content-addressed identifiers — verifiable against the chunk-set fingerprint below. The Qdrant collection itself is *not* byte-identical across builds: HNSW graph construction depends on insertion order and concurrency, and dense vectors are computed in FP16 on GPU, so two builds from identical inputs are content-equivalent rather than binary-identical. Upstream resources — Phenopacket Store v0.1.26, ontologies, Exomiser/LIRICAL, and the Qwen3-8B / PubMedBERT / MedCPT models — are referenced by pinned version (see [Reproducibility](#reproducibility)), not redistributed.
 
@@ -563,7 +563,7 @@ geno_agent/
 ├── pyproject.toml                     # Pinned Python dependencies
 ├── docker-compose.yml                 # Qdrant v1.14.1 on :6533/:6534
 ├── .env.example                       # Template; copy to .env and fill in
-├── CITATION.cff                       # Software citation + the four Figshare DOIs
+├── CITATION.cff                       # Software citation + the archive DOIs (Figshare + Zenodo)
 ├── scripts/
 │   ├── corpus/                        # PMC OA fetch / parse / filter / chunk (P1)
 │   ├── ontology/                      # Ontology download + verify (P1)

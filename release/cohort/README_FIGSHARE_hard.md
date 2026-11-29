@@ -146,4 +146,4 @@ with HPO/HGNC (open). Reuse freely with attribution.
 - **This hard variant**: `10.6084/m9.figshare.32816468`.
 - **Methods / foundation** (build recipe incl. `18b_build_hard_candidates.py`):
   DOI `10.6084/m9.figshare.32814491`.
-- **GenoAgent system** (an agentic-RAG system evaluated on both variants — a separate paper): DOI `10.6084/m9.figshare.32814497`.
+- **GenoAgent system** (an agentic-RAG system evaluated on both variants — a separate paper): DOI `10.5281/zenodo.22182322` (Zenodo).
