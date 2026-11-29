@@ -601,12 +601,8 @@ def render_figure2() -> None:
         handlelength=1.4,
     )
 
-    ax.set_title(
-        "Figure 1 — GenoAgent multi-agent retrieval-augmented architecture",
-        pad=12,
-        fontsize=13,
-        fontweight="bold",
-    )
+    # No title on the image: the AIIM guide puts the figure title in the caption
+    # ("a brief title (not displayed on the figure itself)").
     fig.savefig(FIG_DIR / "fig2_architecture.png")
     plt.close(fig)
     print("  ✓ Figure 2 (architecture)")
