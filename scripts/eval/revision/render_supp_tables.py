@@ -414,6 +414,87 @@ yield, and both are reported.
     )
 
 
+def s13_body() -> str:
+    """Rows of Supplementary Table S13: every metric for every cell, subset and
+    candidate-list variant, from wp7_full_stratum_table.csv (director feedback F20:
+    secondary metrics move from main Table 1 to the supplement)."""
+    import csv
+
+    order = ["K", "M", "D", "L", "S", "N", "O", "R"]
+    rows = list(csv.DictReader((OUT_DIR / "wp7_full_stratum_table.csv").open()))
+    idx = {(r["cohort"], r["cell"], r["subset"]): r for r in rows}
+    cohort_label = {
+        "standard": "Standard candidate lists (49 random distractors)",
+        "hard": "Hard candidate lists (49 phenotype-similar distractors)",
+    }
+    out = []
+    for cohort in ("standard", "hard"):
+        out.append(f"\\multicolumn{{8}}{{@{{}}l}}{{\\emph{{{cohort_label[cohort]}}}}}\\\\")
+        for sub in ("full", "overlap_present", "overlap_absent"):
+            for cell in order:
+                r = idx.get((cohort, cell, sub))
+                if r is None:
+                    continue
+
+                def m(key: str, _r=r) -> str:
+                    v = d3(float(_r[key]))
+                    return v + "\\exact" if v == "1.000" else v
+
+                out.append(
+                    f"{cell} & {SUBSET_LABEL[sub]} & {r['n_cases']} ({r['n_publications']}) & "
+                    f"{m('top1')} & {m('top5')} & {m('top10')} & {m('mrr')} & {m('ndcg10')} \\\\"
+                )
+            out.append("\\addlinespace")
+    return "\n".join(out)
+
+
+def s16_body() -> str:
+    """Rows of Supplementary Table S16: the system x overlap interaction against
+    LIRICAL under every model fitted (director feedback F13/F14). The primary model
+    is the logistic GEE; the linear mixed model is a sensitivity analysis whose
+    model-based SEs ignore the repeated scoring of each case by several systems."""
+    import math
+
+    w3 = json.loads((OUT_DIR / "wp3_did.json").read_text())
+    sens = w3["gee_sensitivity"]
+    models = [
+        ("Logistic GEE, exchangeable (primary)", w3["gee_logit"], "or"),
+        ("Logistic GEE, independence", sens["logit_independence"], "or"),
+        ("Identity GEE, exchangeable", sens["identity_exchangeable"], "pp"),
+        ("Identity GEE, independence", sens["identity_independence"], "pp"),
+        ("Linear mixed model, publication intercept", w3["mixed_effects"], "lmm"),
+    ]
+
+    def pfmt(p: float) -> str:
+        if p >= 0.001:
+            return f"{p:.3f}"
+        e = math.floor(math.log10(p))
+        return f"${p / 10**e:.1f}\\times10^{{{e}}}$"
+
+    out = []
+    for label, block, kind in models:
+        out.append(f"\\multicolumn{{6}}{{@{{}}l}}{{\\emph{{{label}}}}}\\\\")
+        for sysname in ("K", "D", "L", "S", "O"):
+            t = block["interactions"][sysname]
+            if kind == "or":
+                est = f"OR {t['odds_ratio']:.1f}"
+                ci = f"({t['or_ci95'][0]:.1f}, {t['or_ci95'][1]:.1f})"
+                se = f"{t['robust_se']:.3f}"
+            elif kind == "pp":
+                est = f"${t['coef']:+.3f}$"
+                ci = f"({t['ci95'][0]:+.3f}, {t['ci95'][1]:+.3f})"
+                se = f"{t['robust_se']:.3f}"
+            else:
+                est = f"${t['coef_logodds']:+.3f}$"
+                ci = f"({t['ci95_logodds'][0]:+.3f}, {t['ci95_logodds'][1]:+.3f})"
+                se = f"{t['se']:.3f}"
+            out.append(
+                f"{sysname} vs M & {CELL_NAMES[sysname]} & {est} & {ci} & {se} & {pfmt(t['p'])} \\\\"
+            )
+        out.append("\\addlinespace")
+    return "\n".join(out)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="reports/_local/GenoAgent_P2_System/P2-correction")
@@ -438,6 +519,8 @@ def main() -> None:
             ("supp_table2_body.tex", s2_body()),
             ("supp_table3_weights_body.tex", "\n".join(wrows)),
             ("supp_table3_estimates_body.tex", "\n".join(erows)),
+            ("supp_table13_metrics_body.tex", s13_body()),
+            ("supp_table16_interaction_body.tex", s16_body()),
             ("supp_table3_deltas_body.tex", "\n".join(drows)),
         ):
             (out / name).write_text(text + "\n")
