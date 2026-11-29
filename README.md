@@ -658,7 +658,7 @@ please cite this repository:
 
 ```bibtex
 @software{angulo2026genoagent,
-  author    = {Angulo, Johanna and Espinos-Morato, Hector and Yeste, V\'{i}ctor},
+  author    = {Angulo, Johanna},
   title     = {geno\_agent: reproducible corpus, benchmark cohort and RAG
                pipeline for gene prioritisation in rare Mendelian disease},
   year      = {2026},
