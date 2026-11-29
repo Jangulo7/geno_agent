@@ -87,8 +87,9 @@ def main() -> None:
     weights_table = {
         cat: {
             "eligible_pool": DESIGN[cat]["eligible"],
+            "drawn": DESIGN[cat]["drawn"],
             "analytic_cohort": DESIGN[cat]["analytic"],
-            "inclusion_probability": round(DESIGN[cat]["analytic"] / DESIGN[cat]["eligible"], 4),
+            "inclusion_probability": round(DESIGN[cat]["drawn"] / DESIGN[cat]["eligible"], 4),
             "design_weight": round(W[cat], 3),
         }
         for cat in CATEGORIES

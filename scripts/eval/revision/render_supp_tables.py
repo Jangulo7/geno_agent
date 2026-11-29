@@ -259,7 +259,7 @@ def s3_bodies() -> tuple[list[str], list[str], list[str]]:
     wrows = []
     for cat, v in w5["weights"].items():
         wrows.append(
-            f"{cat.capitalize()} & {v['eligible_pool']} & {v['analytic_cohort']} & "
+            f"{cat.capitalize()} & {v['eligible_pool']} & {v['drawn']} & {v['analytic_cohort']} & "
             f"{v['inclusion_probability']:.4f} & {v['design_weight']:.2f} & "
             f"{w5['eligible_pool_composition'][cat] * 100:.1f}\\% \\\\"
         )
@@ -321,7 +321,7 @@ eligible population}
 
 \noindent The analytic cohort is a \emph{disproportionate} stratified sample: the
 four MONDO strata were drawn at rates from \SI{77}{\percent} of the eligible
-immunological pool down to \SI{7.9}{\percent} of the neurological pool. An
+immunological pool down to \SI{8.0}{\percent} of the neurological pool. An
 unweighted cohort mean therefore estimates a quantity defined by the sampling
 design, not by the eligible population, which is \SI{67.3}{\percent}
 neurological. The companion resource paper releases the inclusion probabilities
@@ -335,9 +335,9 @@ population), each with a publication-clustered bootstrap interval
 
 \textbf{Panel A. Sampling design and weights.}\\[4pt]
 \footnotesize
-\begin{tabular}{@{}l r r r r r@{}}
+\begin{tabular}{@{}l r r r r r r@{}}
 \toprule
-\textbf{Category} & \textbf{Eligible pool} & \textbf{Analytic cohort} &
+\textbf{Category} & \textbf{Eligible pool} & \textbf{Drawn} & \textbf{Analytic cohort} &
 \textbf{Inclusion prob.} & \textbf{Design weight} & \textbf{Share of pool} \\
 \midrule
 """

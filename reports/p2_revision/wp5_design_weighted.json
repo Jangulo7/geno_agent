@@ -7,27 +7,31 @@
   "weights": {
     "developmental": {
       "eligible_pool": 464,
+      "drawn": 250,
       "analytic_cohort": 250,
       "inclusion_probability": 0.5388,
       "design_weight": 1.856
     },
     "immunological": {
       "eligible_pool": 390,
+      "drawn": 300,
       "analytic_cohort": 300,
       "inclusion_probability": 0.7692,
       "design_weight": 1.3
     },
     "metabolic": {
       "eligible_pool": 672,
+      "drawn": 250,
       "analytic_cohort": 250,
       "inclusion_probability": 0.372,
       "design_weight": 2.688
     },
     "neurological": {
       "eligible_pool": 3144,
+      "drawn": 250,
       "analytic_cohort": 247,
-      "inclusion_probability": 0.0786,
-      "design_weight": 12.729
+      "inclusion_probability": 0.0795,
+      "design_weight": 12.576
     }
   },
   "eligible_pool_composition": {
@@ -54,10 +58,10 @@
         0.747441
       ],
       "equal_weight_top1": 0.690591,
-      "design_weighted_top1": 0.603147,
+      "design_weighted_top1": 0.60374,
       "design_weighted_ci95_cluster": [
-        0.524975,
-        0.674861
+        0.525634,
+        0.675187
       ]
     },
     {
@@ -77,10 +81,10 @@
         0.72268
       ],
       "equal_weight_top1": 0.664372,
-      "design_weighted_top1": 0.542758,
+      "design_weighted_top1": 0.543518,
       "design_weighted_ci95_cluster": [
-        0.459078,
-        0.623065
+        0.459954,
+        0.623549
       ]
     },
     {
@@ -100,10 +104,10 @@
         0.879247
       ],
       "equal_weight_top1": 0.77283,
-      "design_weighted_top1": 0.774497,
+      "design_weighted_top1": 0.774459,
       "design_weighted_ci95_cluster": [
-        0.637431,
-        0.855113
+        0.637085,
+        0.855302
       ]
     },
     {
@@ -123,10 +127,10 @@
         0.959008
       ],
       "equal_weight_top1": 0.922851,
-      "design_weighted_top1": 0.905837,
+      "design_weighted_top1": 0.905927,
       "design_weighted_ci95_cluster": [
-        0.853323,
-        0.955458
+        0.853579,
+        0.955517
       ]
     },
     {
@@ -146,10 +150,10 @@
         0.990729
       ],
       "equal_weight_top1": 0.978619,
-      "design_weighted_top1": 0.953481,
+      "design_weighted_top1": 0.953626,
       "design_weighted_ci95_cluster": [
-        0.917716,
-        0.982508
+        0.917947,
+        0.982555
       ]
     },
     {
@@ -169,10 +173,10 @@
         0.888898
       ],
       "equal_weight_top1": 0.755495,
-      "design_weighted_top1": 0.770651,
+      "design_weighted_top1": 0.77071,
       "design_weighted_ci95_cluster": [
-        0.670016,
-        0.909045
+        0.669765,
+        0.909057
       ]
     },
     {
@@ -192,10 +196,10 @@
         0.521961
       ],
       "equal_weight_top1": 0.465609,
-      "design_weighted_top1": 0.451018,
+      "design_weighted_top1": 0.451229,
       "design_weighted_ci95_cluster": [
-        0.374187,
-        0.519539
+        0.374711,
+        0.519608
       ]
     },
     {
@@ -215,10 +219,10 @@
         0.533335
       ],
       "equal_weight_top1": 0.471416,
-      "design_weighted_top1": 0.412291,
+      "design_weighted_top1": 0.412715,
       "design_weighted_ci95_cluster": [
-        0.332055,
-        0.492723
+        0.332573,
+        0.493083
       ]
     },
     {
@@ -238,10 +242,10 @@
         0.557278
       ],
       "equal_weight_top1": 0.453445,
-      "design_weighted_top1": 0.560902,
+      "design_weighted_top1": 0.560408,
       "design_weighted_ci95_cluster": [
-        0.411927,
-        0.62971
+        0.411612,
+        0.629373
       ]
     },
     {
@@ -261,10 +265,10 @@
         0.74566
       ],
       "equal_weight_top1": 0.696961,
-      "design_weighted_top1": 0.614615,
+      "design_weighted_top1": 0.615202,
       "design_weighted_ci95_cluster": [
-        0.529992,
-        0.692117
+        0.53084,
+        0.692348
       ]
     },
     {
@@ -284,10 +288,10 @@
         0.712085
       ],
       "equal_weight_top1": 0.65422,
-      "design_weighted_top1": 0.549008,
+      "design_weighted_top1": 0.549686,
       "design_weighted_ci95_cluster": [
-        0.469813,
-        0.625773
+        0.470594,
+        0.626248
       ]
     },
     {
@@ -307,10 +311,10 @@
         0.873019
       ],
       "equal_weight_top1": 0.823245,
-      "design_weighted_top1": 0.800769,
+      "design_weighted_top1": 0.800927,
       "design_weighted_ci95_cluster": [
-        0.655875,
-        0.867771
+        0.657062,
+        0.867711
       ]
     },
     {
@@ -330,10 +334,10 @@
         0.771631
       ],
       "equal_weight_top1": 0.724343,
-      "design_weighted_top1": 0.63551,
+      "design_weighted_top1": 0.636135,
       "design_weighted_ci95_cluster": [
-        0.552971,
-        0.710242
+        0.554074,
+        0.710657
       ]
     },
     {
@@ -353,10 +357,10 @@
         0.734644
       ],
       "equal_weight_top1": 0.67768,
-      "design_weighted_top1": 0.570848,
+      "design_weighted_top1": 0.571531,
       "design_weighted_ci95_cluster": [
-        0.493235,
-        0.645838
+        0.494053,
+        0.64633
       ]
     },
     {
@@ -376,10 +380,10 @@
         0.907042
       ],
       "equal_weight_top1": 0.854101,
-      "design_weighted_top1": 0.818982,
+      "design_weighted_top1": 0.819275,
       "design_weighted_ci95_cluster": [
-        0.671489,
-        0.881307
+        0.672719,
+        0.881463
       ]
     },
     {
@@ -399,10 +403,10 @@
         0.817632
       ],
       "equal_weight_top1": 0.775183,
-      "design_weighted_top1": 0.722076,
+      "design_weighted_top1": 0.722483,
       "design_weighted_ci95_cluster": [
-        0.645344,
-        0.788102
+        0.645959,
+        0.788209
       ]
     },
     {
@@ -422,10 +426,10 @@
         0.798166
       ],
       "equal_weight_top1": 0.750504,
-      "design_weighted_top1": 0.670748,
+      "design_weighted_top1": 0.671287,
       "design_weighted_ci95_cluster": [
-        0.595625,
-        0.743638
+        0.596186,
+        0.744113
       ]
     },
     {
@@ -445,10 +449,10 @@
         0.909796
       ],
       "equal_weight_top1": 0.850784,
-      "design_weighted_top1": 0.867716,
+      "design_weighted_top1": 0.867614,
       "design_weighted_ci95_cluster": [
-        0.740175,
-        0.922976
+        0.740881,
+        0.922913
       ]
     },
     {
@@ -468,10 +472,10 @@
         0.586271
       ],
       "equal_weight_top1": 0.507223,
-      "design_weighted_top1": 0.427898,
+      "design_weighted_top1": 0.428515,
       "design_weighted_ci95_cluster": [
-        0.309438,
-        0.55151
+        0.310329,
+        0.551654
       ]
     },
     {
@@ -491,10 +495,10 @@
         0.538732
       ],
       "equal_weight_top1": 0.446349,
-      "design_weighted_top1": 0.335395,
+      "design_weighted_top1": 0.336156,
       "design_weighted_ci95_cluster": [
-        0.250855,
-        0.423684
+        0.25155,
+        0.424215
       ]
     },
     {
@@ -514,10 +518,10 @@
         0.775923
       ],
       "equal_weight_top1": 0.675679,
-      "design_weighted_top1": 0.690367,
+      "design_weighted_top1": 0.690333,
       "design_weighted_ci95_cluster": [
-        0.402345,
-        0.853034
+        0.403522,
+        0.852438
       ]
     }
   ],
@@ -531,10 +535,10 @@
         -0.012697,
         0.089627
       ],
-      "design_weighted_delta": 0.032363,
+      "design_weighted_delta": 0.032395,
       "design_weighted_ci95_cluster": [
-        -0.020408,
-        0.083707
+        -0.020399,
+        0.083716
       ],
       "design_weighted_ci_excludes_zero": false
     },
@@ -547,10 +551,10 @@
         -0.024517,
         0.065527
       ],
-      "design_weighted_delta": 0.02809,
+      "design_weighted_delta": 0.028014,
       "design_weighted_ci95_cluster": [
-        -0.028341,
-        0.086201
+        -0.028255,
+        0.085997
       ],
       "design_weighted_ci_excludes_zero": false
     },
@@ -563,10 +567,10 @@
         -0.040406,
         0.235484
       ],
-      "design_weighted_delta": 0.044484,
+      "design_weighted_delta": 0.044816,
       "design_weighted_ci95_cluster": [
-        -0.117051,
-        0.159601
+        -0.115853,
+        0.160906
       ],
       "design_weighted_ci_excludes_zero": false
     },
@@ -579,10 +583,10 @@
         -0.266739,
         -0.13006
       ],
-      "design_weighted_delta": -0.270327,
+      "design_weighted_delta": -0.269792,
       "design_weighted_ci95_cluster": [
-        -0.379749,
-        -0.160657
+        -0.379111,
+        -0.160597
       ],
       "design_weighted_ci_excludes_zero": true
     },
@@ -595,10 +599,10 @@
         -0.365817,
         -0.243437
       ],
-      "design_weighted_delta": -0.382633,
+      "design_weighted_delta": -0.382094,
       "design_weighted_ci95_cluster": [
-        -0.461375,
-        -0.307239
+        -0.460603,
+        -0.306846
       ],
       "design_weighted_ci_excludes_zero": true
     },
@@ -611,10 +615,10 @@
         -0.050692,
         0.232094
       ],
-      "design_weighted_delta": 0.048331,
+      "design_weighted_delta": 0.048565,
       "design_weighted_ci95_cluster": [
-        -0.180277,
-        0.172879
+        -0.179033,
+        0.173446
       ],
       "design_weighted_ci_excludes_zero": false
     },
@@ -627,10 +631,10 @@
         0.162688,
         0.272969
       ],
-      "design_weighted_delta": 0.207612,
+      "design_weighted_delta": 0.207621,
       "design_weighted_ci95_cluster": [
-        0.134899,
-        0.284251
+        0.13515,
+        0.284179
       ],
       "design_weighted_ci_excludes_zero": true
     },
@@ -643,10 +647,10 @@
         0.162403,
         0.291382
       ],
-      "design_weighted_delta": 0.235453,
+      "design_weighted_delta": 0.235375,
       "design_weighted_ci95_cluster": [
-        0.170223,
-        0.304648
+        0.170246,
+        0.304443
       ],
       "design_weighted_ci_excludes_zero": true
     },
@@ -659,10 +663,10 @@
         0.105263,
         0.310345
       ],
-      "design_weighted_delta": 0.128615,
+      "design_weighted_delta": 0.128942,
       "design_weighted_ci95_cluster": [
-        0.007907,
-        0.33937
+        0.008472,
+        0.338855
       ],
       "design_weighted_ci_excludes_zero": true
     },
@@ -675,10 +679,10 @@
         0.17951,
         0.293169
       ],
-      "design_weighted_delta": 0.302689,
+      "design_weighted_delta": 0.302187,
       "design_weighted_ci95_cluster": [
-        0.203728,
-        0.401101
+        0.203507,
+        0.400117
       ],
       "design_weighted_ci_excludes_zero": true
     },
@@ -691,10 +695,10 @@
         0.257462,
         0.389929
       ],
-      "design_weighted_delta": 0.410723,
+      "design_weighted_delta": 0.410108,
       "design_weighted_ci95_cluster": [
-        0.334402,
-        0.489131
+        0.333981,
+        0.488413
       ],
       "design_weighted_ci_excludes_zero": true
     },
@@ -707,10 +711,10 @@
         -0.061689,
         0.060004
       ],
-      "design_weighted_delta": -0.003846,
+      "design_weighted_delta": -0.003748,
       "design_weighted_ci95_cluster": [
-        -0.093753,
-        0.150838
+        -0.093404,
+        0.149976
       ],
       "design_weighted_ci_excludes_zero": false
     }
