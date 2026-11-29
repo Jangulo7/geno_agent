@@ -174,13 +174,16 @@ def table_s2() -> str:
 \end{center}
 
 \noindent This table gives every hypothesis test in the manuscript's three
-pre-specified families under \emph{both} inference models, so that the effect of
+families under \emph{both} inference models, so that the effect of
 respecting the clustering of cases within source publications is visible test by
 test rather than asserted.\\[4pt]
-\textbf{Families.} The primary family is the two contrasts fixed in the
-version-controlled analysis plan (\texttt{paper\_extension\_plan\_v3.md} \S3b,
-commit \texttt{8ebf6f4}, 2026-05-17) before the annotation-overlap flag was
-computed (commit \texttt{308fb2e}, 2026-05-23). The hard-cohort family could not
+\textbf{Families.} The primary family is the two overlap-absent contrasts of
+GenoAgent against each curated tool. Both were listed in the version-controlled
+analysis plan (\texttt{paper\_extension\_plan\_v3.md} \S3b, commit
+\texttt{8ebf6f4}, 2026-05-17) before the annotation-overlap flag was computed
+(commit \texttt{308fb2e}, 2026-05-23), but their designation as the primary family
+and this correction were added later, so the analysis is retrospectively
+specified. The hard-cohort family could not
 have belonged to it: the hard candidate lists were not built until commit
 \texttt{8b8f76a} (2026-06-28). Each family is corrected separately.\\[4pt]
 \textbf{Inference.} Case-level $p$ is the exact McNemar test on per-case top-1

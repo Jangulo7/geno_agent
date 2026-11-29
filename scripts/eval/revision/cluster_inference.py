@@ -324,10 +324,14 @@ def main() -> None:
         "families": {
             "primary": (
                 "Top-1 superiority of Cell S over Exomiser (K) and over LIRICAL (M) "
-                "on the overlap-absent subset --- the two contrasts fixed in the "
-                "version-controlled analysis plan (paper_extension_plan_v3.md "
-                "section 3b, commit 8ebf6f4, 2026-05-17) before the overlap flag was "
-                "computed (commit 308fb2e, 2026-05-23)."
+                "on the overlap-absent subset. Both contrasts were listed among the "
+                "overlap-absent contrasts (S-K, S-M, K-M) of the version-controlled "
+                "analysis plan (paper_extension_plan_v3.md section 3b, commit 8ebf6f4, "
+                "2026-05-17) before the overlap flag was computed (commit 308fb2e, "
+                "2026-05-23); their designation as the primary family and the "
+                "multiplicity correction were added later (from commit 03191dc, "
+                "2026-06-11), so the analysis is retrospectively specified, not "
+                "preregistered (director feedback F12)."
             ),
             "supportive": "Full-cohort and post-2020 S-vs-Exomiser, corrected separately.",
             "supportive_hard": (
