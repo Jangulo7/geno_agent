@@ -15,10 +15,13 @@ the paper is re-derived from the saved per-case artefacts by a script under
 `scripts/eval/revision/`, deterministic at seed 42.
 
 ```bash
-python scripts/eval/revision/metric_audit.py        # re-derives all 90 Table 1 cells and diffs them
+python scripts/eval/revision/metric_audit.py        # re-derives every printed Table 1 / Table S13 claim and diffs them
 python scripts/eval/revision/cluster_inference.py   # publication-clustered intervals and paired tests
-python scripts/eval/revision/design_weighted.py     # Horvitz-Thompson population estimates
+python scripts/eval/revision/interaction_test.py    # system x overlap interaction: primary clustered logistic GEE + sensitivities
+python scripts/eval/revision/design_weighted.py     # Horvitz-Thompson population estimates (neurological weight 3144/250)
 python scripts/eval/revision/verify_perfect_cells.py  # the three 1.000 cells, without the shared helper
+python scripts/eval/revision/distractor_audit.py    # distractor exclusion rule per candidate-list variant
+python scripts/eval/revision/tie_diagnostics.py     # rank-1 tie burden behind the Cell D resolution claims
 ```
 
 `metric_audit.py` prints `N claims checked: N exact` and writes

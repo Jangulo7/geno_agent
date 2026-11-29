@@ -440,9 +440,11 @@ artefacts — none re-runs model inference, except the prompt-sensitivity replay
 | Script | Produces | What it establishes |
 |---|---|---|
 | `provenance_checks.py` | `wp1a_coverage_check.json`, `wp1d_baseline_versions.json`, `wp9b_tie_handling.json` | The retrieval index never gated cohort membership; LIRICAL read the same pinned `phenotype.hpoa` the overlap flag is computed against; how each baseline breaks rank ties |
-| `interaction_test.py` | `wp3_did.json` | Per-system overlap shift, the system × overlap interaction, and directly standardised estimates |
+| `interaction_test.py` | `wp3_did.json` | Per-system overlap shift; the system × overlap interaction — primary model a logistic GEE clustered on source publication, with independence, identity-link and linear-mixed-model sensitivities; directly standardised estimates |
+| `distractor_audit.py` | `f11_distractor_audit.json` | The distractor exclusion rule per candidate-list variant: standard lists exclude only the causal gene (yet contain no distractor annotated to the causal disease); hard lists exclude every gene sharing the case's OMIM disease |
+| `tie_diagnostics.py` | `tie_diagnostics.json` | Rank-1 tie burden of the agentic cells (Cell D: 7.7 genes tied at the top score; resolving its lost tie-breaks gives 0.606) |
 | `cluster_inference.py` | `wp4_cluster_inference.json`, `wp4_unique_pmids.json` | Publication-clustered intervals and paired tests for every reported contrast, with the case-level result alongside |
-| `design_weighted.py` | `wp5_design_weighted.json` | Horvitz–Thompson estimates for the eligible population using the released inclusion probabilities |
+| `design_weighted.py` | `wp5_design_weighted.json` | Horvitz–Thompson estimates for the eligible population using the released inclusion probabilities (inclusion probability = drawn / eligible; the neurological weight is 3,144/250, since the three later non-coding exclusions are analytic, not part of the design) |
 | `annotation_density.py` | `wp6_annotation_density.json`, `wp6_case_density.csv` | Whether curation depth, rather than annotation exposure, explains the overlap effect |
 | `metric_audit.py` | `wp7_full_stratum_table.csv`, `wp7_metric_audit.{csv,json}` | All cells × metrics × subsets for both candidate-list variants, and a diff of every previously reported value |
 | `judge_provenance.py` | `wp8_judge_provenance.json` | Judge-run provenance with intervals, triage operating characteristics, and as-run vs error-excluded ablation estimates |
