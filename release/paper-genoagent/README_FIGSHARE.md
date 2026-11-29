@@ -1,8 +1,12 @@
 # Figshare item — P2: geno_agent (GenoAgent)
 
-**Title.** Benchmark Contamination in Rare-Disease Gene Prioritisation:
-Annotation-Overlap Stratification and Clustered Inference on 1,047 Cases from 415
-Publications — GenoAgent code
+**Title.** Annotation Overlap and Publication-Level Dependence in Rare-Disease
+Gene-Prioritisation Benchmarks: An Evaluation Framework Applied to GenoAgent on
+1,047 Cases — GenoAgent code
+
+> Retitled again on the `revision/director-feedback` branch to follow the revised
+> manuscript title (PhD-director review; the title is pending both authors'
+> sign-off). Mirror it on Figshare and in `CITATION.cff` before release.
 
 > Retitled 2026-08-15 to mirror the P2 manuscript title, so a reader arriving from
 > the paper recognises the deposit immediately. Safe to do because the item has
@@ -108,20 +112,22 @@ design-weighted, LLM-family and prompt-sensitivity analyses; an LLM-only
 no-retrieval control (Cell O) — the same Qwen3-8B backbone with neither retrieval
 nor the agentic workflow — isolating the joint contribution of retrieval and
 orchestration; a model-free similarity floor (Cell R, HPO Resnik
-best-match-average, no training and no retrieval) that reproduces the
-annotation-overlap signature without a model and bounds hard-cohort construction
+best-match-average, no training and no retrieval) that reproduces LIRICAL's
+annotation-overlap pattern without a model and bounds hard-cohort construction
 bias; the RAGAS rationale-grounding judge on both cohorts; and the figure and table
 generators.
 
-Principal finding. Annotation overlap is pervasive (73.1%, 765/1,047) and
-materially distorts the apparent leaderboard. LIRICAL's apparent top-1 of 0.924
+Principal finding. Annotation overlap is pervasive (73.1%, 765/1,047) and was
+associated with substantial changes in the apparent leaderboard, most notably for
+LIRICAL. LIRICAL's apparent top-1 of 0.924
 falls to 0.777 on the overlap-absent subset, where it is statistically tied with
 Exomiser (Δ = −0.004, p = 1.000). The evidence is a difference-in-differences
-rather than an absolute comparison: every system with no exposure to
-phenotype.hpoa scores higher on the overlap-absent subset — the LLM-only control
+rather than an absolute comparison: every evaluated system that did not directly
+consume the pinned phenotype.hpoa file scores higher on the overlap-absent subset — the LLM-only control
 by +21.3 pp, GenoAgent by +18.1 pp, Exomiser by +12.3 pp — while LIRICAL alone
-scores lower (−20.1 pp), a system × overlap interaction of +0.382 against
-GenoAgent (p ≈ 1e-27). It survives publication clustering, direct standardisation
+scores lower (−20.1 pp), a system × overlap interaction of +0.382 for GenoAgent
+(95% CI +0.228 to +0.537) that remains significant in a publication-clustered
+logistic GEE (p ≤ 1.3e-6 for every system). It survives direct standardisation
 for disease composition, and adjustment for annotation density — which explains
 the common rise for every system except the one whose knowledge base the flag
 indexes.
@@ -177,7 +183,7 @@ License: AGPL-3.0.
 
 ## How to cite
 
-> Angulo, J., Espinos-Morato, H., & Yeste, V. (2026). *Benchmark Contamination in
-> Rare-Disease Gene Prioritisation: Annotation-Overlap Stratification and Clustered
-> Inference on 1,047 Cases from 415 Publications — GenoAgent code* [Software].
+> Angulo, J., Espinos-Morato, H., & Yeste, V. (2026). *Annotation Overlap and
+> Publication-Level Dependence in Rare-Disease Gene-Prioritisation Benchmarks: An
+> Evaluation Framework Applied to GenoAgent on 1,047 Cases — GenoAgent code* [Software].
 > Figshare. https://doi.org/10.6084/m9.figshare.32814497
