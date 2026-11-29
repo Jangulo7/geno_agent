@@ -115,7 +115,13 @@ def per_system_shift() -> list[dict]:
 
 
 def mixed_effects_interaction(df: pd.DataFrame) -> dict:
-    """Mixed-effects logistic regression: top1 ~ system * overlap + (1|source_pmid).
+    """SENSITIVITY model: linear-probability mixed model,
+    top1 ~ system * overlap + (1|source_pmid).
+
+    Its model-based SEs treat the several systems' scores on one case as
+    conditionally independent given the publication intercept, which understates
+    their dependence; the primary inference is therefore the cluster-robust
+    logistic GEE in ``glmm_logit`` (director feedback F13/F14).
 
     LIRICAL (M) is the reference system, so each system's interaction coefficient
     is that system's overlap shift relative to LIRICAL's on the log-odds scale.
@@ -163,21 +169,31 @@ def mixed_effects_interaction(df: pd.DataFrame) -> dict:
     }
 
 
-def glmm_logit(df: pd.DataFrame) -> dict:
-    """Logistic GEE with publication clusters --- a cluster-robust companion to the
-    mixed model, since a logit GLMM with this many groups is slow to converge."""
+def _gee_interactions(df: pd.DataFrame, family: str, cov: str) -> dict:
+    """GEE of top1 ~ system * overlap_absent, clustered on source publication.
+
+    Nesting: each case is scored by every system, and cases are nested in source
+    publications. One row is one (case, system) pair; every row from one
+    publication (all its cases, all systems) forms one cluster, so the robust
+    (sandwich) standard errors absorb both the within-case dependence across
+    systems and the within-publication dependence across cases. The working
+    correlation only affects efficiency, not the validity of the robust SEs, which
+    is why the independence structure is reported as a sensitivity check.
+    """
     import statsmodels.api as sm
     import statsmodels.formula.api as smf
 
     d = df.copy()
     d["overlap_absent"] = (d["overlap"] == 0).astype(int)
+    fam = sm.families.Binomial() if family == "logit" else sm.families.Gaussian()
+    cs = sm.cov_struct.Exchangeable() if cov == "exchangeable" else sm.cov_struct.Independence()
     res = smf.gee(
         "top1 ~ C(system, Treatment('M')) * overlap_absent",
         groups="source_pmid",
         data=d,
-        family=sm.families.Binomial(),
-        cov_struct=sm.cov_struct.Exchangeable(),
-    ).fit()
+        family=fam,
+        cov_struct=cs,
+    ).fit(cov_type="robust")
 
     terms = {}
     for name in res.params.index:
@@ -186,21 +202,49 @@ def glmm_logit(df: pd.DataFrame) -> dict:
         sysname = name.split("[T.")[1].split("]")[0]
         coef = float(res.params[name])
         se = float(res.bse[name])
-        terms[sysname] = {
+        lo, hi = coef - 1.96 * se, coef + 1.96 * se
+        t = {
             "vs": "M (LIRICAL)",
-            "coef_logodds": round(coef, 4),
-            "odds_ratio": round(float(np.exp(coef)), 3),
-            "or_ci95": [
-                round(float(np.exp(coef - 1.96 * se)), 3),
-                round(float(np.exp(coef + 1.96 * se)), 3),
-            ],
+            "coef": round(coef, 4),
+            "robust_se": round(se, 4),
+            "ci95": [round(lo, 4), round(hi, 4)],
             "z": round(float(res.tvalues[name]), 3),
             "p": float(res.pvalues[name]),
         }
+        if family == "logit":
+            t["coef_logodds"] = t["coef"]
+            t["odds_ratio"] = round(float(np.exp(coef)), 3)
+            t["or_ci95"] = [round(float(np.exp(lo)), 3), round(float(np.exp(hi)), 3)]
+        terms[sysname] = t
     return {
-        "model": "Logistic GEE, exchangeable working correlation, clustered on source_pmid",
+        "model": (
+            f"{'Logistic' if family == 'logit' else 'Identity-link (probability-scale)'} GEE, "
+            f"{cov} working correlation, robust (sandwich) SEs, clustered on source_pmid"
+        ),
+        "scale": "log-odds" if family == "logit" else "probability (percentage points / 100)",
         "reference_system": "M (LIRICAL)",
+        "n_obs": int(res.nobs),
+        "n_clusters": int(d["source_pmid"].nunique()),
+        "n_cases": int(d["case_id"].nunique()) if "case_id" in d else None,
         "interactions": terms,
+    }
+
+
+def glmm_logit(df: pd.DataFrame) -> dict:
+    """PRIMARY model (director feedback F13): logistic GEE with system, overlap and
+    their interaction, clustered on source publication, exchangeable working
+    correlation. Name kept for backward compatibility of the JSON key."""
+    return _gee_interactions(df, "logit", "exchangeable")
+
+
+def gee_sensitivity(df: pd.DataFrame) -> dict:
+    """Sensitivity checks for the primary GEE: independence working correlation,
+    and the identity-link GEE that puts the interaction on the percentage-point
+    scale with cluster-robust SEs (comparable to the linear mixed model)."""
+    return {
+        "logit_independence": _gee_interactions(df, "logit", "independence"),
+        "identity_exchangeable": _gee_interactions(df, "identity", "exchangeable"),
+        "identity_independence": _gee_interactions(df, "identity", "independence"),
     }
 
 
@@ -267,7 +311,9 @@ def main() -> None:
         "bootstrap_unit": "source publication (PMID)",
         "per_system_shift": shifts,
         "mixed_effects": mixed_effects_interaction(df),
+        "primary_model": "gee_logit",
         "gee_logit": glmm_logit(df),
+        "gee_sensitivity": gee_sensitivity(df),
         "direct_standardisation": direct_standardisation(),
     }
     path = write_json("wp3_did.json", payload)

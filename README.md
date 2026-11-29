@@ -2,8 +2,9 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22182323.svg)](https://doi.org/10.5281/zenodo.22182323)
 
-**Benchmark Contamination in Rare-Disease Gene Prioritisation: Annotation-Overlap
-Stratification and Clustered Inference on 1,047 Cases from 415 Publications**
+**Annotation Overlap and Publication-Level Dependence in Rare-Disease
+Gene-Prioritisation Benchmarks: An Evaluation Framework Applied to GenoAgent on
+1,047 Cases**
 
 A four-agent LangGraph RAG system for literature-based causal gene prioritisation
 in rare Mendelian disease — this repository holds the code and evaluation behind
@@ -38,12 +39,15 @@ the paper above.
 > 0.858 → 0.858, McNemar p=1.0).
 >
 > **The main result is the instrument, not the system.** 73.1% of
-> cases have their source publication cited by `phenotype.hpoa`, and removing that
-> overlap erases LIRICAL's 23-point lead over Exomiser entirely (0.924 → 0.777;
-> tied with Exomiser, p=1.000). Every system with no exposure to `phenotype.hpoa`
-> scores *higher* on the overlap-absent subset while LIRICAL alone scores lower —
-> a system × overlap interaction of **+0.382** (p≈1e-27) that survives clustering,
-> standardisation for disease composition, and adjustment for annotation density.
+> cases have their source publication cited by `phenotype.hpoa`, and on the cases
+> without that overlap LIRICAL's 23-point lead over Exomiser disappears
+> (0.924 → 0.777; tied with Exomiser, p=1.000). Every system that does not directly
+> read the pinned `phenotype.hpoa` file scores *higher* on the overlap-absent subset
+> while LIRICAL alone scores lower — a system × overlap interaction of **+0.382**
+> (95% CI +0.228 to +0.537; publication-clustered GEE, p ≤ 1.3e-6 for every system)
+> that survives standardisation for disease composition and adjustment for
+> annotation density. The pattern is associational: the overlap flag establishes
+> that overlap is present, not that it is exploited.
 >
 > geno_agent is a **literature-only** rare-disease gene-prioritisation system (no
 > curated phenotype-gene tables); **production inference runs entirely on local
@@ -69,7 +73,8 @@ the paper above.
 The substrate is rare-disease genomics. The result is about measurement.
 
 This repository does not claim that a system won a leaderboard. It shows that the
-leaderboard was partly scoring its own contamination, and that the winning margin
+leaderboard ranking changes with structural contamination — overlap between the
+test items and a file one system reads — and that the winning margin
 of the system built here does not survive the correct unit of analysis. Both
 findings were produced and reported by the author of the system under test. Both
 move the headline in the unflattering direction. The failure modes are
@@ -83,11 +88,15 @@ reference tools. Stratifying on that per-case overlap flag erases LIRICAL's
 23-point apparent lead over Exomiser (top-1 0.924 → 0.777, a tie with Exomiser,
 *p* = 1.000).
 
-The design is a difference-in-differences, not a single split. Every system with
-no exposure to that file scores **higher** on the overlap-absent subset; the
-exposed system alone scores lower. The system × overlap interaction is **+0.382**
-(*p* ≈ 1e-27). The interaction survives publication-level clustering, direct
-standardisation for disease composition, and adjustment for annotation density.
+The design is a difference-in-differences, not a single split. Every system that
+does not directly read that file scores **higher** on the overlap-absent subset;
+the system that reads it alone scores lower. The system × overlap interaction is
+**+0.382** (95% CI +0.228 to +0.537) and remains significant in a
+publication-clustered logistic GEE (*p* ≤ 1.3e-6 for every system); it also
+survives direct standardisation for disease composition and adjustment for
+annotation density. A linear mixed model gives the same point estimate with
+*p* ≈ 1e-27, but its standard errors ignore that each case is scored by several
+systems, so it is reported only as a sensitivity analysis.
 
 This is the same failure mode as train–test contamination on LLM benchmarks, in a
 setting where the leak is auditable per item. The leaked channel is a citation
@@ -178,7 +187,7 @@ This project asks whether an agentic-workflow RAG architecture, deployed on loca
 
 ## What this project contributes
 
-To our knowledge, this is the first end-to-end validated agentic-workflow RAG system designed and evaluated specifically for **causal gene prioritisation in rare Mendelian disease via literature evidence synthesis**. Specifically, the project contributes:
+The paper's primary contribution is an evaluation framework that jointly accounts for source-publication annotation overlap and publication-level dependence; the system here — an end-to-end agentic-workflow RAG pipeline for **causal gene prioritisation in rare Mendelian disease via literature evidence synthesis** — is the application context, evaluated retrospectively on a public benchmark and not clinically validated. Specifically, the project contributes:
 
 1. **An open, reproducible architecture** — four role-specialized agents (Query Planner / Retriever / Critic / Synthesizer) coordinated as a LangGraph agentic workflow, with all components, prompts, and configuration released under an open license.
 2. **A rigorous 2×2+1 factorial evaluation design** that isolates the contribution of the multi-agent architecture from the contribution of hybrid retrieval. The 2×2 factor crosses *single-agent vs. multi-agent* with *dense-only vs. hybrid (dense + BM25)* retrieval; Exomiser is included as an external phenotype-driven baseline, providing a direct quantitative comparison against an established gold standard.
@@ -431,9 +440,11 @@ artefacts — none re-runs model inference, except the prompt-sensitivity replay
 | Script | Produces | What it establishes |
 |---|---|---|
 | `provenance_checks.py` | `wp1a_coverage_check.json`, `wp1d_baseline_versions.json`, `wp9b_tie_handling.json` | The retrieval index never gated cohort membership; LIRICAL read the same pinned `phenotype.hpoa` the overlap flag is computed against; how each baseline breaks rank ties |
-| `interaction_test.py` | `wp3_did.json` | Per-system overlap shift, the system × overlap interaction, and directly standardised estimates |
+| `interaction_test.py` | `wp3_did.json` | Per-system overlap shift; the system × overlap interaction — primary model a logistic GEE clustered on source publication, with independence, identity-link and linear-mixed-model sensitivities; directly standardised estimates |
+| `distractor_audit.py` | `f11_distractor_audit.json` | The distractor exclusion rule per candidate-list variant: standard lists exclude only the causal gene (yet contain no distractor annotated to the causal disease); hard lists exclude every gene sharing the case's OMIM disease |
+| `tie_diagnostics.py` | `tie_diagnostics.json` | Rank-1 tie burden of the agentic cells (Cell D: 7.7 genes tied at the top score; resolving its lost tie-breaks gives 0.606) |
 | `cluster_inference.py` | `wp4_cluster_inference.json`, `wp4_unique_pmids.json` | Publication-clustered intervals and paired tests for every reported contrast, with the case-level result alongside |
-| `design_weighted.py` | `wp5_design_weighted.json` | Horvitz–Thompson estimates for the eligible population using the released inclusion probabilities |
+| `design_weighted.py` | `wp5_design_weighted.json` | Horvitz–Thompson estimates for the eligible population using the released inclusion probabilities (inclusion probability = drawn / eligible; the neurological weight is 3,144/250, since the three later non-coding exclusions are analytic, not part of the design) |
 | `annotation_density.py` | `wp6_annotation_density.json`, `wp6_case_density.csv` | Whether curation depth, rather than annotation exposure, explains the overlap effect |
 | `metric_audit.py` | `wp7_full_stratum_table.csv`, `wp7_metric_audit.{csv,json}` | All cells × metrics × subsets for both candidate-list variants, and a diff of every previously reported value |
 | `judge_provenance.py` | `wp8_judge_provenance.json` | Judge-run provenance with intervals, triage operating characteristics, and as-run vs error-excluded ablation estimates |
@@ -484,9 +495,8 @@ the stratified n=1,047 cohort with its two case-paired distractor variants, and 
 per-case annotation-overlap flag. It owns the two cohort Datasets and the
 methods/foundation Software item below.
 
-**P2 — the system and its evaluation.** *Benchmark Contamination in Rare-Disease
-Gene Prioritisation: Annotation-Overlap Stratification and Clustered Inference on
-1,047 Cases from 415 Publications.* Evaluates GenoAgent against Exomiser and
+**P2 — the evaluation framework and the system.** *Annotation Overlap and Publication-Level Dependence in Rare-Disease
+Gene-Prioritisation Benchmarks: An Evaluation Framework Applied to GenoAgent on 1,047 Cases.* Evaluates GenoAgent against Exomiser and
 LIRICAL HPO-only baselines on that cohort under a difficulty × leakage 2×2, with
 inference clustered on source publication. It owns the GenoAgent Software item.
 
@@ -495,14 +505,14 @@ disagree about the cohort or the index, P1 is authoritative.
 
 ## Data and software availability
 
-The release artifacts are archived on Figshare (project "GenoAgent") with persistent DOIs:
+The datasets and the P1 methods item are archived on Figshare (project "GenoAgent"); the P2 system code is archived on Zenodo, whose licence list includes AGPL-3.0-or-later:
 
-| Item | Figshare type | License | DOI |
+| Item | Type | License | DOI |
 |---|---|---|---|
 | **Benchmark cohort — standard (n=1,047)** — random distractors; `test_cases.jsonl` + provenance + manifest | Dataset | CC BY 4.0 | [`10.6084/m9.figshare.32814449`](https://doi.org/10.6084/m9.figshare.32814449) |
 | **Benchmark cohort — hard (n=1,047)** — phenotype-similar (Resnik BMA) distractors; case-paired with the standard set | Dataset | CC BY 4.0 | [`10.6084/m9.figshare.32816468`](https://doi.org/10.6084/m9.figshare.32816468) |
 | **Methods / shared foundation** (P1) — corpus/index build recipe, ontology pins, cohort construction | Software | AGPL-3.0 | [`10.6084/m9.figshare.32814491`](https://doi.org/10.6084/m9.figshare.32814491) |
-| **GenoAgent system** (P2) — agents, evaluation harness, per-cell results, figures + tables | Software | AGPL-3.0 | [`10.6084/m9.figshare.32814497`](https://doi.org/10.6084/m9.figshare.32814497) |
+| **GenoAgent system** (P2) — agents, evaluation harness, per-cell results, figures + tables | Software | AGPL-3.0-or-later | [`10.5281/zenodo.22182322`](https://doi.org/10.5281/zenodo.22182322) (Zenodo, all versions; Figshare offers no AGPL licence) |
 
 The 323 GB Qdrant index and the raw LLM response dumps are **recipe-only** (mixed-licence verbatim PMC OA text): they are not deposited but regenerate from public inputs via the methods item. What regenerates is the indexed **content** — which chunks exist, under which content-addressed identifiers — verifiable against the chunk-set fingerprint below. The Qdrant collection itself is *not* byte-identical across builds: HNSW graph construction depends on insertion order and concurrency, and dense vectors are computed in FP16 on GPU, so two builds from identical inputs are content-equivalent rather than binary-identical. Upstream resources — Phenopacket Store v0.1.26, ontologies, Exomiser/LIRICAL, and the Qwen3-8B / PubMedBERT / MedCPT models — are referenced by pinned version (see [Reproducibility](#reproducibility)), not redistributed.
 
@@ -553,7 +563,7 @@ geno_agent/
 ├── pyproject.toml                     # Pinned Python dependencies
 ├── docker-compose.yml                 # Qdrant v1.14.1 on :6533/:6534
 ├── .env.example                       # Template; copy to .env and fill in
-├── CITATION.cff                       # Software citation + the four Figshare DOIs
+├── CITATION.cff                       # Software citation + the archive DOIs (Figshare + Zenodo)
 ├── scripts/
 │   ├── corpus/                        # PMC OA fetch / parse / filter / chunk (P1)
 │   ├── ontology/                      # Ontology download + verify (P1)
@@ -661,7 +671,7 @@ please cite this repository:
 
 Headline finding to cite (n=1,047, overlap-absent subset):
 
-> Annotation overlap is pervasive (73.1 %, 765/1,047) and materially distorts the apparent leaderboard: LIRICAL's apparent top-1 of 0.924 falls to 0.777 on the overlap-absent subset, where it ties Exomiser (Δ = −0.004, p = 1.000). The evidence is a difference-in-differences — every system with no exposure to `phenotype.hpoa` scores *higher* on the overlap-absent subset while LIRICAL alone scores lower (system × overlap interaction +0.382, p ≈ 1e-27) — and it survives publication clustering, direct standardisation and adjustment for annotation density. Inference clusters on source publication (1,047 cases from 415 papers; the overlap-absent subset, 282 cases from 93), and under that inference geno_agent (top-1 0.858 vs Exomiser 0.780 and LIRICAL 0.777) **matches rather than exceeds** the curated baselines at rank 1: the +0.078 and +0.082 margins are not significant (p = 0.45 and 0.41), because 20 of the 22 net discordances against Exomiser come from a single publication. What holds under clustering is the contribution of retrieval and the agentic workflow over the identical backbone LLM (+0.191, p < 0.001), the advantage over Exomiser on post-2020 source publications (+0.094, Holm p = 0.002) and the hard-cohort margin over Exomiser (+0.152, Holm p = 0.002). A leave-one-paper-out check confirms none of this depends on retrieving each case's own source publication (overlap-absent top-1 unchanged, 0.858 → 0.858).
+> Annotation overlap is pervasive (73.1 %, 765/1,047) and was associated with substantial changes in the apparent leaderboard, most notably for LIRICAL: its apparent top-1 of 0.924 falls to 0.777 on the overlap-absent subset, where it ties Exomiser (Δ = −0.004, p = 1.000). The evidence is a difference-in-differences — every evaluated system that did not directly consume the pinned `phenotype.hpoa` file scores *higher* on the overlap-absent subset while LIRICAL alone scores lower (a system × overlap interaction that remains significant in a publication-clustered logistic GEE (p ≤ 1.3e-6 for every system; +0.382, 95% CI +0.228 to +0.537, on the probability scale for GenoAgent)) — and it survives direct standardisation and adjustment for annotation density. Inference clusters on source publication (1,047 cases from 415 papers; the overlap-absent subset, 282 cases from 93), and under that inference geno_agent (top-1 0.858 vs Exomiser 0.780 and LIRICAL 0.777) **matches rather than exceeds** the curated baselines at rank 1: the +0.078 and +0.082 margins are not significant (p = 0.45 and 0.41), because 20 of the 22 net discordances against Exomiser come from a single publication. What holds under clustering is the contribution of retrieval and the agentic workflow over the identical backbone LLM (+0.191, p < 0.001), the advantage over Exomiser on post-2020 source publications (+0.094, Holm p = 0.002) and the hard-cohort margin over Exomiser (+0.152, Holm p = 0.002). A leave-one-paper-out check confirms none of this depends on retrieving each case's own source publication (overlap-absent top-1 unchanged, 0.858 → 0.858).
 
 ## License
 

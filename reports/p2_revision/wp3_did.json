@@ -154,64 +154,326 @@
       }
     }
   },
+  "primary_model": "gee_logit",
   "gee_logit": {
-    "model": "Logistic GEE, exchangeable working correlation, clustered on source_pmid",
+    "model": "Logistic GEE, exchangeable working correlation, robust (sandwich) SEs, clustered on source_pmid",
+    "scale": "log-odds",
     "reference_system": "M (LIRICAL)",
+    "n_obs": 6282,
+    "n_clusters": 415,
+    "n_cases": 1047,
     "interactions": {
       "D": {
         "vs": "M (LIRICAL)",
+        "coef": 2.2779,
+        "robust_se": 0.4699,
+        "ci95": [
+          1.357,
+          3.1989
+        ],
+        "z": 4.848,
+        "p": 1.2481867279508294e-06,
         "coef_logodds": 2.2779,
         "odds_ratio": 9.756,
         "or_ci95": [
           3.884,
           24.506
-        ],
-        "z": 4.848,
-        "p": 1.2481867279508294e-06
+        ]
       },
       "K": {
         "vs": "M (LIRICAL)",
+        "coef": 2.7803,
+        "robust_se": 0.3382,
+        "ci95": [
+          2.1174,
+          3.4431
+        ],
+        "z": 8.221,
+        "p": 2.019789306641529e-16,
         "coef_logodds": 2.7803,
         "odds_ratio": 16.123,
         "or_ci95": [
           8.31,
           31.284
-        ],
-        "z": 8.221,
-        "p": 2.019789306641529e-16
+        ]
       },
       "L": {
         "vs": "M (LIRICAL)",
+        "coef": 3.0521,
+        "robust_se": 0.4877,
+        "ci95": [
+          2.0961,
+          4.008
+        ],
+        "z": 6.258,
+        "p": 3.909982645643702e-10,
         "coef_logodds": 3.0521,
         "odds_ratio": 21.159,
         "or_ci95": [
           8.134,
           55.039
-        ],
-        "z": 6.258,
-        "p": 3.909982645643702e-10
+        ]
       },
       "O": {
         "vs": "M (LIRICAL)",
+        "coef": 3.0647,
+        "robust_se": 0.592,
+        "ci95": [
+          1.9044,
+          4.2249
+        ],
+        "z": 5.177,
+        "p": 2.2532716063161268e-07,
         "coef_logodds": 3.0647,
         "odds_ratio": 21.428,
         "or_ci95": [
           6.716,
           68.371
-        ],
-        "z": 5.177,
-        "p": 2.2532716063161268e-07
+        ]
       },
       "S": {
         "vs": "M (LIRICAL)",
+        "coef": 3.186,
+        "robust_se": 0.5019,
+        "ci95": [
+          2.2023,
+          4.1698
+        ],
+        "z": 6.348,
+        "p": 2.1830325681594694e-10,
         "coef_logodds": 3.186,
         "odds_ratio": 24.193,
         "or_ci95": [
           9.046,
           64.701
-        ],
-        "z": 6.348,
-        "p": 2.1830325681594694e-10
+        ]
+      }
+    }
+  },
+  "gee_sensitivity": {
+    "logit_independence": {
+      "model": "Logistic GEE, independence working correlation, robust (sandwich) SEs, clustered on source_pmid",
+      "scale": "log-odds",
+      "reference_system": "M (LIRICAL)",
+      "n_obs": 6282,
+      "n_clusters": 415,
+      "n_cases": 1047,
+      "interactions": {
+        "D": {
+          "vs": "M (LIRICAL)",
+          "coef": 2.6198,
+          "robust_se": 0.51,
+          "ci95": [
+            1.6201,
+            3.6194
+          ],
+          "z": 5.137,
+          "p": 2.7969161285930133e-07,
+          "coef_logodds": 2.6198,
+          "odds_ratio": 13.732,
+          "or_ci95": [
+            5.054,
+            37.315
+          ]
+        },
+        "K": {
+          "vs": "M (LIRICAL)",
+          "coef": 3.1525,
+          "robust_se": 0.3814,
+          "ci95": [
+            2.405,
+            3.9
+          ],
+          "z": 8.266,
+          "p": 1.3860896798383887e-16,
+          "coef_logodds": 3.1525,
+          "odds_ratio": 23.394,
+          "or_ci95": [
+            11.078,
+            49.403
+          ]
+        },
+        "L": {
+          "vs": "M (LIRICAL)",
+          "coef": 3.4439,
+          "robust_se": 0.5532,
+          "ci95": [
+            2.3595,
+            4.5282
+          ],
+          "z": 6.225,
+          "p": 4.818418940299251e-10,
+          "coef_logodds": 3.4439,
+          "odds_ratio": 31.307,
+          "or_ci95": [
+            10.586,
+            92.592
+          ]
+        },
+        "O": {
+          "vs": "M (LIRICAL)",
+          "coef": 3.4176,
+          "robust_se": 0.6424,
+          "ci95": [
+            2.1585,
+            4.6766
+          ],
+          "z": 5.32,
+          "p": 1.0367857182558395e-07,
+          "coef_logodds": 3.4176,
+          "odds_ratio": 30.495,
+          "or_ci95": [
+            8.658,
+            107.406
+          ]
+        },
+        "S": {
+          "vs": "M (LIRICAL)",
+          "coef": 3.5977,
+          "robust_se": 0.5725,
+          "ci95": [
+            2.4756,
+            4.7199
+          ],
+          "z": 6.284,
+          "p": 3.30085095070585e-10,
+          "coef_logodds": 3.5977,
+          "odds_ratio": 36.515,
+          "or_ci95": [
+            11.889,
+            112.154
+          ]
+        }
+      }
+    },
+    "identity_exchangeable": {
+      "model": "Identity-link (probability-scale) GEE, exchangeable working correlation, robust (sandwich) SEs, clustered on source_pmid",
+      "scale": "probability (percentage points / 100)",
+      "reference_system": "M (LIRICAL)",
+      "n_obs": 6282,
+      "n_clusters": 415,
+      "n_cases": 1047,
+      "interactions": {
+        "D": {
+          "vs": "M (LIRICAL)",
+          "coef": 0.2215,
+          "robust_se": 0.0829,
+          "ci95": [
+            0.059,
+            0.3839
+          ],
+          "z": 2.672,
+          "p": 0.0075494691780525185
+        },
+        "K": {
+          "vs": "M (LIRICAL)",
+          "coef": 0.3238,
+          "robust_se": 0.0459,
+          "ci95": [
+            0.2338,
+            0.4139
+          ],
+          "z": 7.048,
+          "p": 1.8153074040992676e-12
+        },
+        "L": {
+          "vs": "M (LIRICAL)",
+          "coef": 0.3716,
+          "robust_se": 0.0795,
+          "ci95": [
+            0.2158,
+            0.5274
+          ],
+          "z": 4.675,
+          "p": 2.9375985057441795e-06
+        },
+        "O": {
+          "vs": "M (LIRICAL)",
+          "coef": 0.4143,
+          "robust_se": 0.1119,
+          "ci95": [
+            0.195,
+            0.6335
+          ],
+          "z": 3.703,
+          "p": 0.00021307452615101547
+        },
+        "S": {
+          "vs": "M (LIRICAL)",
+          "coef": 0.3822,
+          "robust_se": 0.0788,
+          "ci95": [
+            0.2277,
+            0.5367
+          ],
+          "z": 4.85,
+          "p": 1.2377110850552931e-06
+        }
+      }
+    },
+    "identity_independence": {
+      "model": "Identity-link (probability-scale) GEE, independence working correlation, robust (sandwich) SEs, clustered on source_pmid",
+      "scale": "probability (percentage points / 100)",
+      "reference_system": "M (LIRICAL)",
+      "n_obs": 6282,
+      "n_clusters": 415,
+      "n_cases": 1047,
+      "interactions": {
+        "D": {
+          "vs": "M (LIRICAL)",
+          "coef": 0.2215,
+          "robust_se": 0.0829,
+          "ci95": [
+            0.059,
+            0.3839
+          ],
+          "z": 2.672,
+          "p": 0.0075494691780523485
+        },
+        "K": {
+          "vs": "M (LIRICAL)",
+          "coef": 0.3238,
+          "robust_se": 0.0459,
+          "ci95": [
+            0.2338,
+            0.4139
+          ],
+          "z": 7.048,
+          "p": 1.8153074041008915e-12
+        },
+        "L": {
+          "vs": "M (LIRICAL)",
+          "coef": 0.3716,
+          "robust_se": 0.0795,
+          "ci95": [
+            0.2158,
+            0.5274
+          ],
+          "z": 4.675,
+          "p": 2.9375985057442447e-06
+        },
+        "O": {
+          "vs": "M (LIRICAL)",
+          "coef": 0.4143,
+          "robust_se": 0.1119,
+          "ci95": [
+            0.195,
+            0.6335
+          ],
+          "z": 3.703,
+          "p": 0.00021307452615101425
+        },
+        "S": {
+          "vs": "M (LIRICAL)",
+          "coef": 0.3822,
+          "robust_se": 0.0788,
+          "ci95": [
+            0.2277,
+            0.5367
+          ],
+          "z": 4.85,
+          "p": 1.2377110850552976e-06
+        }
       }
     }
   },

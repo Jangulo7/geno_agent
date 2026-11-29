@@ -1,0 +1,34 @@
+{
+  "question": "Are distractors annotated to the case's causal disease excluded, and how?",
+  "annotation_source": "HPO genes_to_phenotype.txt v2026-02-16 (disease_id column)",
+  "rule_by_variant": {
+    "standard": "only the causal gene symbol is excluded (18_build_candidate_lists.py)",
+    "hard": "causal gene + any gene sharing an OMIM disease id with the case (18b_build_hard_candidates.py)"
+  },
+  "variants": {
+    "standard": {
+      "n_cases": 1047,
+      "n_distractors": 51303,
+      "distractors_annotated_to_case_causal_disease": 0,
+      "cases_with_such_a_distractor": 0,
+      "cases_whose_causal_disease_has_another_annotated_gene": 3,
+      "distractors_annotated_to_any_disease": 13601,
+      "share_annotated_to_any_disease": 0.2651,
+      "case_disease_id_prefixes": {
+        "OMIM": 1047
+      }
+    },
+    "hard": {
+      "n_cases": 1047,
+      "n_distractors": 51303,
+      "distractors_annotated_to_case_causal_disease": 0,
+      "cases_with_such_a_distractor": 0,
+      "cases_whose_causal_disease_has_another_annotated_gene": 3,
+      "distractors_annotated_to_any_disease": 51303,
+      "share_annotated_to_any_disease": 1.0,
+      "case_disease_id_prefixes": {
+        "OMIM": 1047
+      }
+    }
+  }
+}

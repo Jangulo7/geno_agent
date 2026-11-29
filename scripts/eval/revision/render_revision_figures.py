@@ -522,6 +522,69 @@ def table_prompt_sensitivity(out: Path) -> None:
     print("  prompt_macros.tex")
 
 
+# ---------------------------------------------------------------------------
+# Figure 2 -- overlap-present vs overlap-absent top-1 per system (F19)
+# ---------------------------------------------------------------------------
+def fig_overlap_shift(out: Path) -> None:
+    """Dumbbell of each system's top-1 on the two overlap strata, with the shift
+    and its publication-clustered 95% CI. Source: wp3_did.json (per_system_shift).
+    Director feedback F19 asks for this as a figure in the main text."""
+    w3 = load_json("wp3_did.json")
+    by = {r["system"]: r for r in w3["per_system_shift"]}
+    order = ["M", "K", "D", "L", "S", "O"]
+    ys = np.arange(len(order))[::-1]
+
+    fig, axes = plt.subplots(1, 2, figsize=(11.0, 3.9), gridspec_kw={"width_ratios": [1.35, 1.0]})
+    ax = axes[0]
+    for y, cell in zip(ys, order, strict=True):
+        r = by[cell]
+        pres, absn = r["top1_overlap_present"], r["top1_overlap_absent"]
+        ax.plot([pres, absn], [y, y], color=CELL_COLORS[cell], lw=2.2, zorder=2)
+        ax.scatter([pres], [y], s=46, color=PRESENT, zorder=3, edgecolor="white", lw=0.6)
+        ax.scatter([absn], [y], s=46, color=ABSENT, zorder=3, edgecolor="white", lw=0.6)
+        ax.text(pres, y + 0.22, d3(pres), ha="center", va="bottom", fontsize=8, color=INK)
+        ax.text(absn, y - 0.24, d3(absn), ha="center", va="top", fontsize=8, color=ABSENT)
+    ax.set_yticks(ys)
+    ax.set_yticklabels([CELL_LABELS[c] for c in order])
+    ax.set_xlim(0.38, 1.02)
+    ax.set_ylim(-0.7, len(order) - 0.3)
+    ax.set_xlabel("Top-1 accuracy")
+    ax.set_title("Top-1 by overlap stratum", loc="left")
+    ax.scatter([], [], s=46, color=PRESENT, label="Overlap-present (n = 765, 322 pub.)")
+    ax.scatter([], [], s=46, color=ABSENT, label="Overlap-absent (n = 282, 93 pub.)")
+    ax.legend(loc="upper left", frameon=False)
+    grid(ax, axis="x")
+
+    ax = axes[1]
+    for y, cell in zip(ys, order, strict=True):
+        r = by[cell]
+        sh = r["shift_absent_minus_present"]
+        lo, hi = r["shift_ci95_cluster"]
+        ax.plot([lo, hi], [y, y], color=CELL_COLORS[cell], lw=2.0, zorder=2)
+        ax.scatter([sh], [y], s=40, color=CELL_COLORS[cell], zorder=3, edgecolor="white", lw=0.6)
+        ax.text(
+            hi + 0.012,
+            y,
+            f"{sh * 100:+.1f} pp".replace("-", "\u2212"),
+            va="center",
+            fontsize=8,
+            color=INK,
+        )
+    ax.axvline(0, color="#9aa0a6", lw=0.9, zorder=1)
+    ax.set_yticks(ys)
+    ax.set_yticklabels([])
+    ax.set_xlim(-0.40, 0.48)
+    ax.set_ylim(-0.7, len(order) - 0.3)
+    ax.set_xlabel("Shift, overlap-absent $-$ overlap-present\n(publication-clustered 95% CI)")
+    ax.set_title("Shift per system", loc="left")
+    grid(ax, axis="x")
+
+    fig.tight_layout()
+    fig.savefig(out / "fig_overlap_shift.png")
+    plt.close(fig)
+    print("  fig_overlap_shift.png")
+
+
 def copy_static(out: Path) -> None:
     src = REPO / "reports" / "_local" / "P2_latest_version" / "GenoAgent_P2_System" / "fig"
     for name in ("fig1_consort_flow.png", "fig2_architecture.png", "fig6_landscape_quadrant.png"):
@@ -547,16 +610,27 @@ def main() -> None:
         # the manuscript.
         default="reports/_local/P2_latest_version/GenoAgent_P2_System/fig",
     )
+    ap.add_argument(
+        "--only",
+        default=None,
+        help="render a single figure by function name (e.g. fig_overlap_shift) "
+        "without touching the other outputs",
+    )
     args = ap.parse_args()
     out = (REPO / args.out) if not Path(args.out).is_absolute() else Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     print(f"rendering into {out}")
+
+    if args.only:
+        globals()[args.only](out)
+        return
 
     copy_static(out)
     fig_per_mondo(out)
     fig_hard(out)
     fig_faithfulness(out)
     fig_density(out)
+    fig_overlap_shift(out)
     table_prompt_sensitivity(out)
 
 

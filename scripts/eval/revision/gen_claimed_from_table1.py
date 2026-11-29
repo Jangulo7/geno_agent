@@ -20,38 +20,37 @@ import argparse
 import re
 from pathlib import Path
 
-# Table 1 prints top-1 for three subsets, then top-5/top-10/MRR for the
-# overlap-absent subset only.
+# Table 1 (compact form, director feedback F19) prints top-1 only: the full
+# cohort and both overlap strata of the standard lists, then the full cohort and
+# the overlap-absent subset of the hard lists. Secondary metrics moved to
+# Supplementary Table S13, which is generated from the same CSV the audit reads.
 PRIMARY = re.compile(r"([01]\.\d{3})\}?\\cnt(?:bf)?\{(\d+)\}")
-SUBSETS = ("full", "overlap_present", "overlap_absent")
-SECONDARY = ("top5", "top10", "mrr")
-BLOCK_LABEL = {"standard": "standard cohort", "hard": "hard cohort"}
+COLUMNS = (
+    ("standard", "full"),
+    ("standard", "overlap_present"),
+    ("standard", "overlap_absent"),
+    ("hard", "full"),
+    ("hard", "overlap_absent"),
+)
 
 
 def table1_rows(tex: str):
-    """Yield the body rows of Table 1, tagged with their candidate-list block."""
+    """Yield the body rows of Table 1."""
     body = tex.split(r"\label{tab:centrepiece}", 1)[1].split(r"\end{tabularx}", 1)[0]
-    cohort = "standard"
     for line in body.split("\n"):
         stripped = line.strip()
         if stripped.startswith("%"):
-            # The table carries layout commentary that names \cnt and \exact.
             continue
-        if "Hard candidate lists" in stripped:
-            cohort = "hard"
         if r"\cnt" in stripped and stripped.endswith(r"\\"):
-            yield cohort, line
+            yield line
 
 
-def claimed_for(line: str, cohort: str):
-    fields = [x.strip() for x in line.split("&")]
-    cell = fields[0]
-    for subset, (value, _count) in zip(SUBSETS, PRIMARY.findall(line), strict=True):
+def claimed_for(line: str):
+    cell = line.split("&")[0].strip()
+    values = PRIMARY.findall(line)
+    # Cell O has no hard-variant run, so its row carries three values, not five.
+    for (cohort, subset), (value, _count) in zip(COLUMNS, values, strict=False):
         yield cohort, subset, cell, "top1", value
-    printed = (fields[5], fields[6], fields[7].replace("\\\\", "").strip())
-    for metric, value in zip(SECONDARY, printed, strict=True):
-        # \exact marks a cell that is exactly 1.000 rather than rounded to it.
-        yield cohort, "overlap_absent", cell, metric, value.replace("\\exact", "").strip()
 
 
 def main() -> None:
@@ -60,13 +59,11 @@ def main() -> None:
     args = ap.parse_args()
 
     tex = Path(args.tex).read_text()
-    seen_block, n = None, 0
-    for cohort, line in table1_rows(tex):
-        if cohort != seen_block:
-            seen_block = cohort
-            print(f"    # --- Table 1, {BLOCK_LABEL[cohort]} ---")
-        for cohort_, subset, cell, metric, value in claimed_for(line, cohort):
-            print(f'    ("{cohort_}", "{subset}", "{cell}", "{metric}", {value}),')
+    n = 0
+    print("    # --- Table 1 (compact), top-1, both candidate-list variants ---")
+    for line in table1_rows(tex):
+        for cohort, subset, cell, metric, value in claimed_for(line):
+            print(f'    ("{cohort}", "{subset}", "{cell}", "{metric}", {value}),')
             n += 1
     print(f"    # {n} entries")
 

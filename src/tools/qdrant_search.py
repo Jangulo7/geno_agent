@@ -93,7 +93,12 @@ def hybrid_search(
 ) -> list[RetrievedChunk]:
     """Run a Qdrant query in ``dense``, ``bm25``, or ``hybrid`` mode.
 
-    Hybrid uses Reciprocal Rank Fusion over a dense and a sparse prefetch.
+    Hybrid uses Qdrant's built-in Reciprocal Rank Fusion over a dense and a
+    sparse prefetch. On the pinned server (v1.14.1) the fusion constant is the
+    engine default, ``1/(2 + rank)`` over zero-based ranks (k = 2), and cannot be
+    set; a configurable ``k`` arrived only in Qdrant v1.16.0. The conventional
+    k = 60 applies solely to the post-hoc Cell N ensemble in
+    ``scripts/eval/build_cell_n_rrf.py``.
     BM25 query embeddings use ``query_embed`` (TF-only) — the IDF is
     applied server-side via the collection's ``Modifier.IDF`` setting
     (master plan §4 step 5 line 1111).

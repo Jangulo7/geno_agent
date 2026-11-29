@@ -1,6 +1,7 @@
-"""I1 --- independent re-derivation of the ``1.000`` cells in main.tex Table 1.
+"""I1 --- independent re-derivation of the ``1.000`` cells (Supplementary Table S13;
+main.tex Table 1 until the F19 compaction).
 
-Three cells in the centrepiece table are exactly 1.000 on the overlap-absent
+Three cells of the secondary-metric grid are exactly 1.000 on the overlap-absent
 subset of the standard cohort: LIRICAL (M) top-10, and the Resnik BMA similarity
 floor (R) at top-5 and top-10. Perfect scores attract reviewer scrutiny, so this
 script re-derives them straight from the per-case artefacts rather than from any
@@ -36,7 +37,7 @@ CELL_DIRS = {
     "R": "cell_R_resnik",
 }
 
-# (cell, metric, value printed in main.tex Table 1, overlap-absent secondary block)
+# (cell, metric, value printed in Supplementary Table S13, overlap-absent block)
 CLAIMED = [
     ("M", "top5", 0.965),
     ("M", "top10", 1.000),
@@ -143,7 +144,7 @@ def main() -> None:
 
     payload = {
         "item": "I1",
-        "question": "Are the 1.000 cells in main.tex Table 1 real, and what is the denominator?",
+        "question": "Are the 1.000 cells in Supplementary Table S13 real, and what is the denominator?",
         "subset": "standard cohort, overlap-absent (P1 annotation-overlap flag == 0)",
         "n_cases": n,
         "source": "per-case artefacts under data/eval_1050/<cell>/<case_id>.json",

@@ -53,22 +53,29 @@ CELL_NAMES = {
     "R": "Resnik BMA (similarity floor)",
 }
 
-# P1 Table "Sampling design by disease category": eligible pool, analytic cohort,
-# inclusion probability and design weight (reciprocal). Authoritative source is
-# the P1 data descriptor; reproduced here so the weighting is auditable.
+# P1 Table "Sampling design by disease category": eligible pool, number drawn,
+# analytic cohort, inclusion probability and design weight (reciprocal).
+# Authoritative source is the P1 data descriptor (release/cohort/README_FIGSHARE.md);
+# reproduced here so the weighting is auditable.
+#
+# The inclusion probability is drawn / eligible, because the draw defines the
+# design. Stage 16 drew 250 neurological cases; stage 18 then removed three whose
+# causal genes are non-coding (RNU2-2, RNU4-2 x2), a removal that did not condition
+# on the draw. Those are analytic exclusions, not part of the sampling design, so
+# the neurological weight is 3144/250 = 12.58 and NOT 3144/247 = 12.73.
 DESIGN = {
-    "developmental": {"eligible": 464, "analytic": 250},
-    "immunological": {"eligible": 390, "analytic": 300},
-    "metabolic": {"eligible": 672, "analytic": 250},
-    "neurological": {"eligible": 3144, "analytic": 247},
+    "developmental": {"eligible": 464, "drawn": 250, "analytic": 250},
+    "immunological": {"eligible": 390, "drawn": 300, "analytic": 300},
+    "metabolic": {"eligible": 672, "drawn": 250, "analytic": 250},
+    "neurological": {"eligible": 3144, "drawn": 250, "analytic": 247},
 }
 
 CATEGORIES = ("developmental", "immunological", "metabolic", "neurological")
 
 
 def design_weights() -> dict[str, float]:
-    """Design weight = 1 / inclusion probability, inclusion prob = analytic/eligible."""
-    return {c: v["eligible"] / v["analytic"] for c, v in DESIGN.items()}
+    """Design weight = 1 / inclusion probability, inclusion prob = drawn/eligible."""
+    return {c: v["eligible"] / v["drawn"] for c, v in DESIGN.items()}
 
 
 @dataclass(frozen=True)

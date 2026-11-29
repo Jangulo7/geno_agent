@@ -51,8 +51,8 @@ IR (information retrieval). Not applicable: M, D, QA, SS, MT, DG, C, OF.
 | 14b | Conflicts of interest | ✅ | §Competing interests (none) |
 | 14c | Study-protocol availability | ✅ | §Availability (public repository + protocol documentation) |
 | 14d | Study registration | ✅ | §Ethics (explicit no-registration statement) |
-| 14e | Data availability | ✅ | §Availability — Phenopacket Store v0.1.26, PMC OA; benchmark cohorts DOI 10.6084/m9.figshare.32814449 (standard) and 10.6084/m9.figshare.32816468 (hard) with Croissant 1.0+RAI; per-case sidecars in system item DOI 10.6084/m9.figshare.32814497 |
-| 14f | Code availability | ✅ | §Availability — github.com/Jangulo7/geno_agent under AGPL-3.0, archived on Figshare (system item DOI 10.6084/m9.figshare.32814497) |
+| 14e | Data availability | ✅ | §Availability — Phenopacket Store v0.1.26, PMC OA; benchmark cohorts DOI 10.6084/m9.figshare.32814449 (standard) and 10.6084/m9.figshare.32816468 (hard) with Croissant 1.0+RAI; per-case results in the Zenodo code archive DOI 10.5281/zenodo.22182322 |
+| 14f | Code availability | ✅ | §Availability — github.com/Jangulo7/geno_agent under AGPL-3.0-or-later, archived on Zenodo (DOI 10.5281/zenodo.22182322) |
 | **Methods — Patient and public involvement** ||||
 | 15 | Patient and public involvement | ✅ | §Ethics (explicit no-PPI statement) |
 | **Results** ||||
