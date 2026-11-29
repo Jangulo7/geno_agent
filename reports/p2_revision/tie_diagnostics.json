@@ -1,0 +1,27 @@
+{
+  "question": "How many genes tie at the top score, and how often does the causal gene lose that tie?",
+  "D": {
+    "n_cases": 1047,
+    "mean_tied_at_top_score": 7.68,
+    "share_causal_lost_tie_break": 0.1452,
+    "top1": 0.4604,
+    "top1_if_ties_resolved_for_causal": 0.6055,
+    "n_causal_in_top_tie": 634
+  },
+  "L": {
+    "n_cases": 1047,
+    "mean_tied_at_top_score": 4.7,
+    "share_causal_lost_tie_break": 0.0821,
+    "top1": 0.6982,
+    "top1_if_ties_resolved_for_causal": 0.7803,
+    "n_causal_in_top_tie": 817
+  },
+  "O": {
+    "n_cases": 1047,
+    "mean_tied_at_top_score": 1.37,
+    "share_causal_lost_tie_break": 0.0076,
+    "top1": 0.511,
+    "top1_if_ties_resolved_for_causal": 0.5186,
+    "n_causal_in_top_tie": 543
+  }
+}
