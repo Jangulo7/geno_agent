@@ -38,7 +38,8 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.22182322
     description: "GenoAgent system code and per-case results (P2), Zenodo concept DOI (all versions), AGPL-3.0-or-later — depends on the P1 foundation above"
-year: 2026
+version: paper-genoagent-v1.9
+date-released: "2026-11-29"
 keywords:
   - rare disease
   - gene prioritisation
@@ -54,3 +55,24 @@ keywords:
   - clustered inference
   - LLM-as-a-judge
   - reproducibility
+preferred-citation:
+  type: article
+  title: "Annotation overlap and publication-level dependence in rare-disease gene-prioritisation benchmarks: an evaluation framework applied to a retrieval-augmented language-model system"
+  authors:
+    - family-names: Angulo
+      given-names: Johanna
+      orcid: "https://orcid.org/0009-0005-6965-0604"
+    - family-names: Espinos-Morato
+      given-names: Hector
+      orcid: "https://orcid.org/0000-0002-4089-1368"
+    - family-names: Yeste
+      given-names: Víctor
+      orcid: "https://orcid.org/0000-0002-3660-8347"
+  year: 2026
+  month: 12
+  journal: "arXiv"
+  url: "https://arxiv.org/abs/2612.33757"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.33757"
+      description: "arXiv preprint"
