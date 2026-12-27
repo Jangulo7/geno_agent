@@ -1,10 +1,11 @@
 # GenoAgent
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22182323.svg)](https://doi.org/10.5281/zenodo.22182323)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.33757-b31b1b.svg)](https://arxiv.org/abs/2612.33757)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22182322.svg)](https://doi.org/10.5281/zenodo.22182322)
 
-**Annotation Overlap and Publication-Level Dependence in Rare-Disease
-Gene-Prioritisation Benchmarks: An Evaluation Framework Applied to GenoAgent on
-1,047 Cases**
+**Annotation overlap and publication-level dependence in rare-disease gene-prioritisation benchmarks: an evaluation framework applied to a retrieval-augmented language-model system**
+
+Read the preprint: [arXiv:2612.33757](https://arxiv.org/abs/2612.33757)
 
 A four-agent LangGraph RAG system for literature-based causal gene prioritisation
 in rare Mendelian disease — this repository holds the code and evaluation behind
@@ -16,7 +17,7 @@ the paper above.
 > that can be flagged per item, and a winning margin that dissolves once inference
 > is clustered on the unit that actually generated the items.
 
-> **Doctoral second paper** (Universidad Europea de Madrid; n=1,047). An
+> **Preprint, December 2026** (Universidad Europea de Madrid; n=1,047). An
 > end-to-end agentic-workflow RAG system for literature-based causal gene
 > prioritisation in rare Mendelian disease.
 >
@@ -41,7 +42,8 @@ the paper above.
 > **The main result is the instrument, not the system.** 73.1% of
 > cases have their source publication cited by `phenotype.hpoa`, and on the cases
 > without that overlap LIRICAL's 23-point lead over Exomiser disappears
-> (0.924 → 0.777; tied with Exomiser, p=1.000). Every system that does not directly
+> (0.978 on cases with overlap, 0.924 on the full cohort, 0.777 on cases without
+> overlap; tied with Exomiser, p=1.000). Every system that does not directly
 > read the pinned `phenotype.hpoa` file scores *higher* on the overlap-absent subset
 > while LIRICAL alone scores lower — a system × overlap interaction of **+0.382**
 > (95% CI +0.228 to +0.537; publication-clustered GEE, p ≤ 1.3e-6 for every system)
@@ -85,7 +87,8 @@ domain-general; only the cases are biomedical.
 73.1% of the 1,047 benchmark cases (765) have their source publication cited by
 `phenotype.hpoa`, the curated annotation file consumed as input by one of the two
 reference tools. Stratifying on that per-case overlap flag erases LIRICAL's
-23-point apparent lead over Exomiser (top-1 0.924 → 0.777, a tie with Exomiser,
+23-point apparent lead over Exomiser (top-1 0.978 on cases with overlap, 0.924 on
+the full cohort and 0.777 on cases without overlap, a tie with Exomiser,
 *p* = 1.000).
 
 The design is a difference-in-differences, not a single split. Every system that
@@ -390,8 +393,9 @@ bootstrap 95 % CIs (1,000 resamples, seed 42). Sensitivity probes
 | **Model-free floor + verification** | **Cell R (Resnik BMA), zero-density stratum, independent re-derivation of the perfect cells, pre-submission gates** | ✅ Complete (2026-08-15) |
 
 Reports: the consolidated methodology, execution plans, and result write-ups are
-maintained as **local working documents and kept private until publication** — the
-README is the single explanatory document in the repo. The published results and
+maintained as local working documents and are not included here. The
+[preprint](https://arxiv.org/abs/2612.33757) describes the methods, and this README
+explains the repository. The published results and
 benchmark are available through the Figshare deposits (see
 [Data and software availability](#data-and-software-availability)); `reports/`
 retains the rendered **figures and tables** plus `p2_revision/`, the
@@ -425,9 +429,8 @@ In addition:
 - The released n=1,047 cohort regenerates from `RANDOM_SEED` + the pinned ontology versions + the pinned Phenopacket Store version
 - vLLM at `temperature=0.0` is mostly deterministic (~98 % per-case rank stability between runs; **top-1 metric is bit-identical** across two independent v2 and v3 runs)
 
-The full reproducibility specification is kept in the project's local methodology
-document (private until publication); the pinned versions and SHA-256 hashes below,
-together with `data/MANIFEST.tsv`, are the reproducibility-critical subset.
+The methods are described in the [preprint](https://arxiv.org/abs/2612.33757). The
+pinned versions and SHA-256 hashes below, together with `data/MANIFEST.tsv`, are the reproducibility-critical subset.
 
 ### Verifying the reported numbers
 
@@ -488,15 +491,16 @@ $PY scripts/eval/revision/cutoff_asymmetry.py      # needs network (NCBI E-utili
 
 This repository holds the code and results behind two companion papers.
 
-**P1 — the resource.** *An Annotation-Overlap-Flagged 1,047-Case Rare-Disease
-Gene-Prioritisation Benchmark and PMC Open Access Index.* Builds the shared
+**P1 — the resource.** *An annotation-overlap-flagged rare-disease gene-prioritisation
+benchmark and PMC index recipe*
+([bioRxiv 10.64898/2026.08.30.748028](https://doi.org/10.64898/2026.08.30.748028)). Builds the shared
 foundation: the PMC Open Access retrieval-index recipe, the pinned ontology layer,
 the stratified n=1,047 cohort with its two case-paired distractor variants, and the
 per-case annotation-overlap flag. It owns the two cohort Datasets and the
 methods/foundation Software item below.
 
-**P2 — the evaluation framework and the system.** *Annotation Overlap and Publication-Level Dependence in Rare-Disease
-Gene-Prioritisation Benchmarks: An Evaluation Framework Applied to GenoAgent on 1,047 Cases.* Evaluates GenoAgent against Exomiser and
+**P2 — the evaluation framework and the system.** *Annotation overlap and publication-level dependence in rare-disease gene-prioritisation benchmarks: an evaluation framework applied to a retrieval-augmented language-model system*
+([arXiv:2612.33757](https://arxiv.org/abs/2612.33757)). Evaluates GenoAgent against Exomiser and
 LIRICAL HPO-only baselines on that cohort under a difficulty × leakage 2×2, with
 inference clustered on source publication. It owns the GenoAgent Software item.
 
@@ -615,7 +619,7 @@ outside the repository and are recipe-only (see
 
 ## Quick start
 
-> The Phase 1A/1B pipeline and the full n=1,047 evaluation are complete and reproducible. The steps below set up the infrastructure; per-cell evaluation drivers live in `scripts/eval/`, and the consolidated methodology is kept as a local document (private until publication).
+> The Phase 1A/1B pipeline and the full n=1,047 evaluation are complete and reproducible. The steps below set up the infrastructure; per-cell evaluation drivers live in `scripts/eval/`, and the [preprint](https://arxiv.org/abs/2612.33757) describes the methods.
 
 ```bash
 # 1. Clone and enter
@@ -637,9 +641,8 @@ source .venv/bin/activate
 uv pip install -e .
 ```
 
-The full paper-extension methodology and per-version execution plans are kept as
-local working documents (private until publication); the reproducible pipeline is
-the `scripts/` drivers plus the pinned versions above.
+The reproducible pipeline is the `scripts/` drivers plus the pinned versions above.
+The methods are described in the [preprint](https://arxiv.org/abs/2612.33757).
 
 ## Hardware
 
@@ -653,21 +656,12 @@ The architecture should run on any GPU with ≥24 GB VRAM and is GPU-required fo
 
 ## Citation
 
-This work is being prepared for peer-reviewed publication. In the interim,
-please cite this repository:
+Please cite the preprint: [arXiv:2612.33757](https://arxiv.org/abs/2612.33757).
+The arXiv page has a ready-made BibTeX entry.
 
-```bibtex
-@software{angulo2026genoagent,
-  author    = {Angulo, Johanna},
-  title     = {geno\_agent: A Four-Agent LangGraph RAG System for
-               Gene Prioritisation in Rare Mendelian Disease},
-  year      = {2026},
-  publisher = {Zenodo},
-  version   = {paper-genoagent-v1.8},
-  doi       = {10.5281/zenodo.22182323},
-  url       = {https://doi.org/10.5281/zenodo.22182323}
-}
-```
+If you use the code, please also cite the software release:
+[10.5281/zenodo.24664266](https://doi.org/10.5281/zenodo.24664266) (version
+`paper-genoagent-v1.9`).
 
 Headline finding to cite (n=1,047, overlap-absent subset):
 
@@ -679,8 +673,7 @@ The code in this repository is released under the **GNU Affero General Public Li
 
 ## Acknowledgments
 
-This is doctoral research at Universidad Europea de Madrid,
-supervised by [advisor name to be added]. It builds on the open ecosystem of biomedical NLP
+This is doctoral research at Universidad Europea de Madrid. It builds on the open ecosystem of biomedical NLP
 and bioinformatics — particularly the Monarch Initiative (Phenopacket Store,
 HPO, MONDO), the [LIRICAL](https://github.com/TheJacksonLaboratory/LIRICAL) and
 [Exomiser](https://exomiser.readthedocs.io/) teams, the
@@ -691,4 +684,4 @@ single workstation.
 
 ## Contact
 
-Issues and pull requests are welcome via GitHub. For research correspondence: [email to be added].
+Issues and pull requests are welcome via GitHub. For research correspondence, use the [contact form](https://www.jangulo.com/#contact).
